@@ -31,9 +31,11 @@ int turn_dial_part_one(int curr_pos, int rotation, char dir) {
 }
 
 int turn_dial_part_two(int curr_pos, int rotation, char dir) {
+    int count = 0;
     if (dir == 'R') {
         if ((curr_pos + rotation) >= 100){ 
-            int count = (rotation - abs((curr_pos + rotation) % 100)) / 100 + (abs((curr_pos + rotation) % 100) == 0);
+            count += 1;
+            count += abs((curr_pos + rotation)  / 100) + (abs((curr_pos + rotation) % 100) == 0);
             printf("right: %i\n", count);
             return count;
         }
@@ -42,7 +44,8 @@ int turn_dial_part_two(int curr_pos, int rotation, char dir) {
     }
     else if (dir == 'L') {
         if ((curr_pos - rotation) <= 0) {
-            int count = (rotation + abs((curr_pos - rotation) % 100)) / 100 + (abs((curr_pos - rotation) % 100) == 0);
+            count += 1;
+            count += abs((curr_pos - rotation) / 100) + (abs((curr_pos - rotation) % 100) == 0);
             printf("left: %i\n", count);
             return count;
         }
@@ -63,7 +66,7 @@ int main() {
     printf("test %i\n", turn_dial_part_two(50, 1000, 'L'));
     printf("test1 %i\n", turn_dial_part_one(50, 1000, 'L'));
 
-    file = fopen("input2.txt", "r");
+    file = fopen("input.txt", "r");
     if (file == NULL) exit (EXIT_FAILURE);
 
     while ((read = getline(&line, &len, file)) != -1) {
